@@ -1,0 +1,9 @@
+node_modules/
+*.sqlite*
+*.db
+.env*
+__pycache__/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
