@@ -1,0 +1,484 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>陶仙居 · 扫码点单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#292820;font:16px/1.5 "Microsoft YaHei",sans-serif}main{max-width:640px;margin:auto;padding:18px 16px 120px}h1,h2,h3,p{margin:0}h1{font: bold 25px/1.35 "STKaiti","KaiTi",serif}h2{font-size:21px}h3{font-size:18px}small,.muted{color:#706b60;font-size:14px}button,input,select,a{font:inherit;border:0;border-radius:12px;padding:10px 13px;min-height:44px}button,a{background:#ac3421;color:white;font-weight:bold;cursor:pointer;text-decoration:none;white-space:nowrap}button:active{transform:scale(.96)}button:disabled{background:#dfdbd3;color:#736e64;cursor:default}.light{background:#f5e6d9;color:#96341d}.green{background:#244d40}.row,header,nav,footer{display:flex;align-items:center;gap:9px}.between,header,footer{justify-content:space-between}.grow,input{flex:1;min-width:0}header{margin-bottom:18px}.seal{background:#ac3421;color:white;border-radius:11px;padding:4px 9px;font:bold 30px KaiTi,serif}.box,article,dialog{border:1px solid #e8e1d6;background:#fffefa;border-radius:18px;padding:16px;margin:12px 0}.hero{background:#224b3e;color:#fff9ea;border-radius:20px;padding:18px;position:relative;overflow:hidden}.hero svg{position:absolute;width:136px;right:-15px;top:-10px;transform:rotate(-12deg)}.hero button{background:#ffe0a1;color:#41311b;margin-top:13px}.hero small{color:#c4d6c9}.hero h2{margin-top:4px}nav{margin:14px 0;gap:4px}nav button{flex:1;padding:8px 3px;color:#655d52;background:transparent}nav .on{color:white;background:#ac3421}article{padding:11px;margin:9px 0}article svg{width:24%;max-width:104px;border-radius:15px;background:#f9efdd}.price{color:#ac3421;font-size:21px;font-weight:bold}.qty{gap:7px}.qty button{font-size:24px;padding:0;width:44px}.qty b{min-width:16px;text-align:center}.line{padding:12px 0;border-bottom:1px dashed #dcd6c9}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,640px);padding:14px 17px calc(14px + env(safe-area-inset-bottom));background:white;box-shadow:0 -5px 24px #3322110c}footer button{font-size:18px;min-width:42%;padding:13px}dialog{margin:auto;width:min(94%,500px);max-height:92dvh;color:inherit}dialog::backdrop{background:#19191080}input,select{border:1px solid #d6cdbf;background:#fff;width:100%;color:#27251d}label{display:block;margin:10px 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.chips button{font-size:15px;padding:8px}.wide{width:100%;margin-top:14px}.pill{background:#fbe4d2;color:#a6381c;padding:5px 10px;border-radius:10px;font-weight:bold}.ok{color:#21664d;font-weight:bold}.board{max-width:1500px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.ticket{border-top:5px solid #ad3b20;margin:0}.ticket.done{border-color:#46816a}.ticket h2{font-size:26px}.ticket p{overflow-wrap:anywhere}#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#272720;color:white;padding:12px 18px;border-radius:14px;z-index:9;width:max-content;max-width:90%}#toast:empty{display:none}.demo{max-width:1800px;padding:16px 22px}.panes{display:grid;grid-template-columns: minmax(355px,1fr) 1fr 1.12fr;gap:16px}.panes iframe{width:100%;height:calc(100dvh - 135px);border:1px solid #ddd5c9;border-radius:20px;background:white}.panes a{display:block;background:none;color:#433f36;padding:6px}.demo header{margin-bottom:8px}.demo header small{display:block}.demo header button{background:#244d40}strong,h3,small{overflow-wrap:anywhere}.adminrow button{padding:8px}#warning{color:#ac3421;margin:8px 0}summary{cursor:pointer;padding:16px 0}@media(max-width:1080px){.panes{grid-template-columns:1fr 1fr}.panes section:last-child{grid-column:1/-1}}@media(max-width:730px){.panes{display:block}.demo{padding:10px}main{padding:14px 12px 110px}}@media(max-width:365px){article svg{width:18%}.hero svg{width:100px}.adminrow button{padding:6px}.qty{gap:4px}h1{font-size:21px}}
+#toast{pointer-events:none}#adminMessage{overflow-wrap:anywhere;margin-bottom:8px}dialog [role=alert]{font-weight:bold}.food{width:24%;max-width:104px;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.thumb{padding:0!important;width:56px;height:56px;flex:none;background:#f9efdd;overflow:hidden}
+.thumb :is(svg,img),#preview :is(svg,img){width:100%;height:100%;display:block;object-fit:cover}
+#preview{width:76px;height:76px;flex:none;background:#f9efdd;border-radius:14px;overflow:hidden}
+.picker{flex-wrap:wrap;gap:6px}.picker button{padding:8px;font-size:15px}
+@media(max-width:410px){.adminrow{gap:6px;padding:8px}.thumb{width:44px;height:44px}.adminrow .price{font-size:17px}}
+body{color:#30231a;background:#f6f0e6;background-image:radial-gradient(#82572e12 .7px,transparent .9px);background-size:5px 5px}
+h1,h2,h3,.adminrow strong{font-family:"STZhongsong","Songti SC","SimSun",serif;font-weight:800}
+h1{font-size:23px;letter-spacing:.03em}
+.seal{font:700 26px KaiTi,serif;padding:3px 7px;border-radius:8px;box-shadow:inset 0 0 0 2px #a1311d,inset 0 0 0 3px #fff4d9;transform:rotate(-5deg)}
+button,a,.seal,nav .on{background-color:#a73721}
+button,a{border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #ce8931;outline-offset:2px}
+button:hover:not(:disabled){filter:brightness(1.07)}
+.light{background:#f6e9d9;color:#8e321f}
+.green,.prefs button[aria-pressed=true]{color:white;background:#254e41}
+.hero{border-radius:16px;background:linear-gradient(90deg,#24150ffd 2%,#331a0fc9 37%,#39210e00 75%),url(/art/15.jpg) 89% center/cover;box-shadow:0 5px 14px #41241221;padding:20px}
+.hero small{color:#ffdb9a;letter-spacing:2px}
+.hero h2{font-size:25px;color:#fff6df;line-height:1.4;text-shadow:0 2px 8px #321905}
+.hero button{border-radius:24px;color:#4c2816;background:#ffe2a8;padding:10px 18px}
+main>nav{position:sticky;top:0;z-index:2;background:#f6f0e6f7;margin:8px 0 0;padding:6px 0;border-bottom:1px solid #e3d6c1}
+main>nav button{border-radius:24px;background:transparent}
+article,.box,dialog{box-shadow:0 3px 10px #43271308;border:1px solid #e9decd;border-radius:15px;background:#fffdf8}
+article[data-dish]{padding:10px;gap:14px}
+article[data-dish] .food{width:30%;max-width:122px;border-radius:11px}
+article[data-dish] h3{font-size:20px}
+article[data-dish] small{display:block;margin:3px 0}
+article[data-dish]:has(button:disabled) .food{filter:grayscale(.9);opacity:.66}
+.price{color:#ac3318;font-variant-numeric:tabular-nums;font-size:22px}
+.qty button{border-radius:50%;line-height:1;box-shadow:inset 0 -2px 2px #4d1e1221}
+footer{background:#2c241e;color:#fff7e9;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;z-index:3}
+footer small{color:#f2dfcc}footer .price{color:#ffdd9b;font-size:24px}
+footer button{background:#f5c479;color:#312117;border-radius:28px}
+footer button:disabled{background:#4f433b;color:#e8decd}
+dialog{padding:20px;box-shadow:0 14px 50px #1f130d40}
+dialog header{margin-bottom:10px}
+dialog nav{background:#f2ebdf;padding:4px;border-radius:14px;margin:8px 0}
+.line{padding:9px 0}.line .qty{flex:none}.line>div{overflow-wrap:anywhere}
+.utensils{background:#e6efe6;color:#214837;font-weight:700;padding:8px 10px;border-radius:8px;margin:10px 0}
+.board{max-width:1320px;padding-bottom:42px}
+.board>header{background:#243f35;color:#fff8e6;border-radius:15px;padding:18px;box-shadow:inset 0 -4px 0 #142f27}
+.board>header h2{font-size:24px}.board>header small{color:#e6e2ce}
+.board>header button,.demo header button{background:#ffe2ab;color:#48291b}
+.board>h3{padding:8px 0 3px;color:#79422b;letter-spacing:.12em}
+.adminrow{margin:0;gap:14px;border-radius:0;border-width:0 0 1px;padding:12px}
+.adminrow strong{font-size:18px}
+.adminrow .price{font-size:18px;margin-right:5px}
+.adminrow:has(.green) .thumb{filter:grayscale(1)}
+.board>h3+article{border-radius:14px 14px 0 0}
+.adminrow:has(+h3),.adminrow:last-child{border-radius:0 0 14px 14px}
+.ticket{border-top:5px solid #b03b21;box-shadow:0 5px 16px #43271311}
+.ticket.done{border-color:#335947}.done .pill{background:#e4eee0;color:#245340}
+.ticket .late{color:#a63218;font-weight:700}.ticket .line b{font-size:18px}
+.ticket small{margin:8px 0}.grid{align-items:start}
+.demo>header{background:#263e34;color:#fff4dc;padding:10px 18px;border-radius:15px}
+.demo .panes iframe{height:calc(100dvh - 156px);box-shadow:0 6px 22px #4828150c;border-radius:14px}
+.demo .panes a{color:#503522;font-size:17px}
+@media(min-width:760px){.adminrow{display:grid;grid-template-columns:72px 1fr 90px 90px;padding:12px 22px}.thumb{width:68px;height:68px}.adminrow .grow{display:grid;grid-template-columns:45% 30% auto;align-items:center}.adminrow br{display:none}.board>header{padding:22px 26px}}
+@media(max-width:420px){.adminrow{gap:7px;padding:9px}.adminrow strong{font-size:16px}.board>header{padding:12px}.board>header h2{font-size:21px}.hero h2{font-size:22px}article[data-dish]{gap:10px}dialog{padding:14px}.qty{gap:5px}h1{font-size:21px}}
+@media(max-width:365px){article[data-dish] .food{width:24%}.hero{padding:14px}article[data-dish] .price{font-size:18px}.qty button{width:39px}h1{font-size:18px}.board>header small{font-size:12px}.adminrow .price{font-size:16px}.adminrow small{display:block}}
+
+.order-head{justify-content:flex-start}
+.order-head .scan-entry{display:inline-flex;align-items:center;gap:6px;background:#244d40;padding:9px 12px}
+.order-head button{margin-left:auto}
+@media(max-width:490px){
+ .order-head .seal{display:none}
+ .order-head h1{font-size:clamp(16px,4.6vw,21px)}
+ .order-head .scan-entry,.order-head button{padding:8px;font-size:14px}
+ .order-head{gap:6px}
+}
+@media(max-width:370px){.order-head .scan-entry svg{display:none}}
+</style>
+<main></main><dialog></dialog><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),page=location.pathname
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const money=n=>'¥'+(n/100).toFixed(n%100?2:0),num=id=>'A'+String(id).padStart(3,'0')
+const btn=(s,action,c='')=>`<button type="button" class="${c}" onclick="${action}">${s}</button>`
+let timer
+function toast(s){let t=$('#toast');(dlg.open?dlg:document.body).append(t);t.textContent=s;clearTimeout(timer);timer=setTimeout(()=>t.textContent='',3200)}
+function modal(title,html){document.body.append($('#toast'));dlg.innerHTML='<header><h2>'+title+'</h2>'+btn('关闭','dlg.close()','light')+'</header>'+html;dlg.showModal()}
+async function api(path,data){
+ const r=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const v=await r.json();if(!r.ok)throw Error(v.error);return v
+}
+window.onunhandledrejection=e=>toast(e.reason.message||'连接失败，请重试')
+function art(i){
+ return i<0?'<span class="seal">陶</span>':'<img class="food" src="/art/'+i+'.jpg" alt="">'
+}
+const logo='<div class="row"><span class="seal">陶</span><h1>陶仙居鱼籽炸酱面</h1></div>'
+async function showQR(){modal('微信扫码点单','<center><img width="85%" src="/qr"><p>'+await api('address')+'</p>请连接同一局域网</center>')}
+function demo(){main.className='demo';main.innerHTML='<header>'+logo+btn('扫码点单','showQR()')+'</header><div class="panes">'+['/','/kitchen','/admin'].map((p,i)=>`<section><a target="_blank" href="${p}">${['01　顾客点单','02　后厨收单','03　店主管理'][i]}　↗</a><iframe src="${p}"></iframe></section>`).join('')+'</div>'}
+let menu=[],cart={},category='全部',mode='堂食',note='',token='',receipt=localStorage.receipt,orders=[],busy=false
+const categories=['面食','小菜','饮品'],tastes=['不辣','微辣','香辣']
+const selected=()=>menu.filter(m=>cart[m.id]),sum=()=>selected().reduce((s,m)=>s+m.price*cart[m.id],0)
+function qty(m){return m.sold?'<button disabled>售罄</button>':'<div class="row qty">'+(cart[m.id]?btn('−','change('+m.id+',-1)','light')+'<b>'+cart[m.id]+'</b>':'')+btn('＋','change('+m.id+',1)')+'</div>'}
+function change(id,d){cart[id]=Math.min(99,(cart[id]||0)+d);render();if(dlg.open&&$('#lines'))lines();if(dlg.open&&$('#results'))recommend()}
+const scanURL=['localhost','127.0.0.1'].includes(location.hostname)?'/demo#scan':'/scan'
+const scanEntry='<a class="scan-entry" href="'+scanURL+'" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 12h18"/></svg>扫码入口</a>'
+function render(){
+ main.innerHTML='<header class="order-head">'+scanEntry+logo+(receipt?btn('取餐号','ticket()','light'):'')+'</header>'+
+ '<div class="hero"><small>陶仙居 · 点单助手</small><h2>今天吃碗什么面？</h2>'+btn('问菜单 · 帮我选 →','ask()')+'</div>'+
+ '<nav>'+['全部',...categories].map(c=>btn(c,"category='"+c+"';render()",category===c?'on':'')).join('')+'</nav>'+
+ menu.filter(m=>category==='全部'||m.cat===category).map(card).join('')+
+ '<footer><div><small>已选 '+selected().reduce((s,m)=>s+cart[m.id],0)+' 份 · 菜品小计</small><div class="price">'+money(sum())+'</div></div>'+(sum()?btn('去结算 →','checkout()'):'<button disabled>请先选菜</button>')+'</footer>'
+}
+function card(m){return `<article class="row" data-dish="${m.id}-${m.price}">${picture(m)}<div class="grow"><h3>${esc(m.name)}</h3><small>${esc(m.desc)}${m.cat==='面食'?' · '+m.taste:''}</small><div class="row between"><span class="price">${money(m.price)}</span>${qty(m)}</div></div></article>`}
+let speaker=null
+function stopSpeech(){
+ const player=speaker
+ speaker=null
+ if(player){player.pause();player.removeAttribute('src');player.load()}
+ if($('#speak'))$('#speak').textContent='朗读推荐'
+}
+function speak(){
+ if(speaker)return stopSpeech()
+ const rows=[...document.querySelectorAll('#results article')]
+ if(!rows.length)return toast('当前没有可朗读的菜品')
+ const params=new URLSearchParams()
+ for(const row of rows)params.append('dish',row.dataset.dish)
+ const player=speaker=new Audio()
+ const button=$('#speak')
+ button.textContent='准备中 · 取消'
+ player.onplaying=()=>{if(speaker===player)button.textContent='停止朗读'}
+ player.onended=()=>{if(speaker===player)stopSpeech()}
+ const failed=()=>{
+  if(speaker!==player)return
+  stopSpeech()
+  toast('语音暂不可用，请确认菜单或启动 GPT-SoVITS')
+ }
+ player.onerror=failed
+ player.src='/voice?'+params
+ player.play().catch(failed)
+}
+dlg.addEventListener('close',stopSpeech)
+function ask(){modal('点单助手',`<form class="row" onsubmit="event.preventDefault();recommend()"><input id="q" placeholder="比如：20元以内有什么面？"><button>问问</button></form><div class="chips">${['招牌推荐','不吃辣','20元以内','想吃辣','小菜','饮品','清淡的汤面','最便宜的拌面','30元面加饮料'].map(s=>btn(s,"$('#q').value='"+s+"';recommend()",'light')).join('')}</div><button id="speak" class="green" onclick="speak()">朗读推荐</button><div id="results"></div>${btn('选好了，返回菜单','dlg.close()','green wide')}`);recommend()}
+function matchDishes(raw,items){
+ const digit=c=>'零一二三四五六七八九'.indexOf(c)
+ let q=raw.replace(/\s/g,'').replace(/两/g,'二').replace(/不吃葱(?:和|、)?蒜/g,'不吃葱不吃蒜').replace(/不吃牛羊肉/g,'不吃牛肉不吃羊肉').replace(/不吃牛肉和猪肉/g,'不吃牛肉不吃猪肉').replace(/[零一二三四五六七八九十]+(?=块|元|以内|以下|到|至|左右|$)/g,n=>{
+  if(!n.includes('十'))return [...n].map(digit).join('')
+  const [a,b]=n.split('十')
+  return (a?digit(a):1)*10+(b?digit(b):0)
+ }).replace(/西红柿/g,'番茄').replace(/干拌|干面/g,'拌面').replace(/饮料|解渴|解腻|解辣|喝点什么/g,'饮品')
+ const range=q.match(/(\d+(?:\.\d+)?)(?:块|元)?(?:到|至|[-~～])(\d+(?:\.\d+)?)/)
+ const amount=q.match(/(\d+(?:\.\d+)?)(?:块|元|以内|以下|左右|以上|预算)/)||q.match(/(?:预算|不超过|最多|只有|上限|低于|不到|至少)\D{0,3}(\d+(?:\.\d+)?)/)
+ const cents=n=>Math.round(Number(n)*100)
+ let low=0,high=Infinity
+ if(range){low=cents(range[1]);high=cents(range[2])}
+ else if(amount){
+  const price=cents(amount[1])
+  if(/至少|以上|不低于/.test(q))low=price
+  else if(/左右|上下/.test(q)){low=price-300;high=price+300}
+  else high=price-(/低于|不到|少于/.test(q)?1:0)
+ }
+ const tags=[],avoid=[],want=[]
+ const gentle=/吃不了辣|吃不得辣|不(?:能|想|太能|爱|喜欢)?吃辣|小朋友|儿童|长辈|不要辣|别放辣|不放辣|不能辣|不辣|免辣|无辣|怕辣|忌辣|清淡|小孩|孩子|老人|宝宝|不加辣|不带辣/.test(q)
+ const mild=!gentle&&/微辣|少放辣|少辣|不想吃太辣|不太能吃辣|一点辣|有点辣|别太辣|不要太辣|不太辣/.test(q)
+ const spicy=!gentle&&!mild&&/辣|重口|过瘾/.test(q)
+ const cheap=/便宜|实惠|省钱|划算|性价比|经济|最低价|最少|低价/.test(q)
+ const negative='(?:不想吃|不能吃|不爱吃|不喜欢|不吃|不喝|不要|不加|不放|去掉|别放|忌|除了|不含|不带|不想要)'
+ const ingredients=['羊肉','鱼籽','炸酱','香菇','猪肉','牛肉','鸡蛋','花生','黄瓜','木耳','卤蛋','番茄','葱','蒜','豆浆','酸梅','柠檬','红茶','红油','酸辣','青菜','蛋','肉','鱼']
+ for(const k of ingredients){
+  const deny=new RegExp(negative+'(?:含有|带有|有|带|加)?'+k+'|'+k+'(?:过敏|不要|不吃)')
+  if(deny.test(q)){avoid.push(k);q=q.replace(deny,'')}
+ }
+ if(/吃素|素食|素的|素面|素菜/.test(q))avoid.push('肉','鱼','炸酱')
+ if(avoid.includes('肉')||avoid.includes('猪肉'))avoid.push('炸酱','肉酱')
+ if(/过敏/.test(raw))return {list:[],label:'菜单未列出全部配料和交叉接触情况。请先向店员确认过敏原。'}
+ const noNoodle=/不(?:想吃|吃|要)面/.test(q)
+ q=q.replace(/不(?:想吃|吃|要)面食?/g,'')
+ const drink=!/喝汤|喝点汤/.test(q)&&/饮品|喝|豆浆|酸梅|柠檬|红茶|口渴/.test(q)
+ const side=/小菜|配菜|凉菜|下酒|卤蛋|拍黄瓜|酱牛肉|木耳|花生米/.test(q)
+ const noodle=!noNoodle&&/面|主食|主餐|吃饱|填饱|一碗|1碗/.test(q)
+ const combo=!noNoodle&&(/套餐|搭配|组合|配一套|配1套/.test(q)||noodle&&(drink||side)&&/加|配|和|再|带|跟|一起|\+|各/.test(q))
+ const cats=combo?['面食',...(side?['小菜']:[]),...(drink||!side?['饮品']:[])]:drink?['饮品']:side?['小菜']:noNoodle?['小菜','饮品']:noodle||!q||gentle||avoid.length||/招牌|推荐|随便|吃什么|吃啥|好吃|第一次|必点|特色|都行|不知道|纠结|饿|清淡|辣|省钱|吃素/.test(q)?['面食']:[]
+ const text=m=>m.name+' '+m.desc
+ const exact=items.find(m=>q.includes(m.name))
+ if(exact&&!combo)cats.splice(0,cats.length,exact.cat)
+ const keys=ingredients.filter(k=>q.includes(k)&&!ingredients.some(x=>x!==k&&x.includes(k)&&q.includes(x)))
+ if(!exact&&!/不要汤面|不吃汤面/.test(q)&&/汤面|带汤|有汤|喝点?汤|热乎|暖胃|暖和/.test(q)){
+  if(!drink||/喝汤/.test(q))cats.splice(0,cats.length,'面食')
+  want.push(/汤|红烧牛肉面|酸辣牛肉面/)
+ }
+ if(/拌面|不要汤|不带汤|没汤|无汤/.test(q))want.push(/拌面|炸酱面|肉酱面/)
+ if(/酸口|酸的|酸甜|酸一点/.test(q))want.push(/番茄|酸|柠檬/)
+ if(/凉快|冰的|冰凉/.test(q))want.push(/冰|凉|冷/)
+ let pool=items.filter(m=>!m.sold&&(!cats.length||cats.includes(m.cat))&&!avoid.some(k=>text(m).includes(k)))
+ if(gentle){tags.push('不辣');pool=pool.filter(m=>m.taste==='不辣')}
+ if(mild||spicy){
+  tags.push(mild?'微辣':'辣味')
+  pool=pool.filter(m=>combo&&m.cat!=='面食'||(mild?m.taste==='微辣':/重辣|特辣|越辣|香辣/.test(q)?m.taste==='香辣':m.taste!=='不辣'))
+ }
+ if(avoid.length)tags.push('按已列食材筛选，忌口请向店员确认')
+ if(cheap)pool.sort((a,b)=>a.price-b.price)
+ const fits=p=>p>=low&&p<=high
+ const matches=group=>keys.every(k=>group.some(m=>text(m).includes(k)))&&want.every(re=>group.some(m=>re.test(text(m))))&&(!exact||group.includes(exact))
+ let list=[],label=''
+ if(combo){
+  let best=Infinity
+  function pick(group,total){
+   if(total>high||total>=best)return
+   if(group.length===cats.length){
+    if(fits(total)&&matches(group)){list=group;best=total}
+    return
+   }
+   for(const m of pool)if(m.cat===cats[group.length])pick([...group,m],total+m.price)
+  }
+  pick([],0)
+  if(list.length)label='建议各点一份，合计 '+money(best)+'（未含打包费）'
+ }else{
+  list=pool.filter(m=>fits(m.price)&&matches([m]))
+  if(/最便宜|最低价|最省钱/.test(q)&&list.length)list=list.filter(m=>m.price===list[0].price)
+  if(/招牌|特色|第一次|头一次|必点/.test(q))list.sort((a,b)=>Number(b.name.includes('鱼籽炸酱面'))-Number(a.name.includes('鱼籽炸酱面')))
+  if(/随便|帮我选|不知道|纠结|都行|招牌|必点/.test(q))list=list.slice(0,1)
+  label=!q?'可以先看看这几碗面':cheap?'按价格从低到高推荐':'符合条件的在售菜品'
+ }
+ if(!list.length)label='没有匹配的在售菜品，试试调整预算或口味'
+ return {list:list.slice(0,q?12:3),label:[label,...tags].join(' · ')}
+}
+function recommend(){
+ stopSpeech()
+ const {list,label}=matchDishes($('#q').value.trim(),menu)
+ $('#results').innerHTML='<p>'+esc(label)+'</p>'+list.map(card).join('')
+}
+let cutlery=true
+const fee=()=>mode==='打包'&&sum()?100:0
+function checkout(){
+ modal('确认订单',`<div id="lines"></div>
+ <label>口味备注（选填）<input id="note" maxlength="80" value="${esc(note)}" oninput="note=this.value;markNotes()" placeholder="其他要求写在这里"></label>
+ <div class="chips prefs">${['不要葱','不要香菜','少辣','面煮软些'].map(t=>btn(t,"quickNote('"+t+"')",'light')).join('')}</div>
+ <p class="muted">到店付款 · 按号取餐</p>${btn('确认下单','submitOrder()','wide')}`)
+ lines();markNotes()
+}
+function markNotes(){
+ for(const b of document.querySelectorAll('.prefs button'))
+  b.setAttribute('aria-pressed',note.split('、').includes(b.textContent))
+}
+function quickNote(t){
+ const rows=note.split('、').filter(Boolean)
+ const next=(rows.includes(t)?rows.filter(v=>v!==t):[...rows,t]).join('、')
+ if(next.length>80)return toast('备注请控制在 80 字内')
+ $('#note').value=note=next
+ markNotes()
+}
+function lines(){
+ const packed=mode==='打包'
+ $('#lines').innerHTML='<nav>'+['堂食','打包'].map(s=>btn(s,"mode='"+s+"';lines()",mode===s?'on':'')).join('')+'</nav>'+
+ '<small>堂食免打包费，打包每单加收 1 元盒费</small>'+
+ selected().map(m=>`<div class="line row between"><div>${esc(m.name)}<br><small>单价 ${money(m.price)}</small></div>${qty(m)}</div>`).join('')+
+ (packed?`<div class="line row between"><span>打包盒费（每单）</span><b>${money(fee())}</b></div><label class="row"><input type="checkbox" style="flex:none;width:21px;height:21px;min-height:0;accent-color:#265444" ${cutlery?'checked':''} onchange="cutlery=this.checked">需要一次性餐具</label>`:'')+
+ '<h2 class="row between line">合计 <span class="price">'+money(sum()+fee())+'</span></h2>'
+ dlg.querySelector('.wide').disabled=!sum()||busy
+}
+function mealExtras(o){
+ if(!o.packing)return ''
+ return '<div class="line row between"><span>打包盒费</span><b>'+money(o.packing)+'</b></div><p class="utensils">'+(o.cutlery?'请配餐具':'无需餐具')+'</p>'
+}
+function updateWait(){
+ document.querySelectorAll('[data-start]').forEach(el=>{
+  const mins=Math.max(0,Math.floor((Date.now()-Number(el.dataset.start))/60000))
+  el.textContent=mins?'已等 '+mins+' 分钟':'刚刚下单'
+  el.classList.toggle('late',mins>=10)
+ })
+}
+if(page==='/kitchen')setInterval(updateWait,10000)
+async function submitOrder(){
+ if(busy||!sum())return
+ busy=true;lines()
+ token=token||Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+ try{
+ const r=await api('order',{mode,note,token,fee:fee(),cutlery,items:selected().map(({id,name,price})=>({id,name,price,n:cart[id]}))})
+ localStorage.receipt=receipt=token;token='';cart={};note='';mode='堂食';cutlery=true;render();ticket(r)
+ }catch(e){toast(e.message+'，请核对后重试');await refresh()}finally{busy=false;if($('#lines'))lines()}
+}
+const statuses=['已送达后厨','正在制作','请取餐']
+function detail(o){return o.lines.map(l=>`<p class="row between line"><b>${esc(l.name)} × ${l.n}</b><span>${money(l.n*l.price)}</span></p>`).join('')+mealExtras(o)+(o.note?'<p class="pill">备注 · '+esc(o.note)+'</p>':'')+'<p class="line">合计 <b>'+money(o.total)+'</b>　·　到店付款</p>'}
+async function ticket(o){
+ o=o||await api('receipt?t='+receipt)
+ if(!o){delete localStorage.receipt;receipt=null;render();return toast('未找到订单')}
+ modal('取餐号 · '+o.mode,'<center><h1 style="font: bold 52px sans-serif;color:#ac3421">'+num(o.id)+'</h1><h2 class="ok" id="state">'+statuses[o.status]+'</h2></center>'+detail(o)+btn('返回菜单','dlg.close()','wide green'))
+}
+function admin(){
+ main.className='board'
+ main.innerHTML='<header><div><h2>菜单管理</h2><small>在售 '+menu.filter(m=>!m.sold).length+' 项 · 修改后自动同步</small></div>'+btn('＋ 新增','edit(0)')+'</header><div id="adminMessage" role="status"></div>'+categories.map(c=>'<h3>'+c+'</h3>'+menu.filter(m=>m.cat===c).map(m=>`<article class="row adminrow"><button class="thumb" aria-label="管理图片" onclick="edit(${m.id})">${picture(m)}</button><div class="grow"><strong>${esc(m.name)}</strong><br><b class="price">${money(m.price)}</b> <small>${m.sold?'已售罄':'在售'}</small></div>${btn('编辑','edit('+m.id+')','light')}${btn(m.sold?'恢复':'售罄','toggle('+m.id+')',m.sold?'green':'')}</article>`).join('')).join('')
+}
+const find=id=>menu.find(m=>m.id===id)
+let writing=false,menuVersion=0
+function adminMessage(msg,error=false){
+ const el=$('#adminMessage')
+ el.textContent=msg
+ if(error)el.scrollIntoView({block:'nearest'})
+ el.style.color=error?'#a63720':'#21664d'
+}
+function setWriting(value){
+ writing=value
+ for(const el of document.querySelectorAll('main button,dialog button,dialog input,dialog select'))el.disabled=value
+}
+async function writeMenu(payload,success,form){
+ if(writing)return
+ const submit=form?.querySelector('.wide')
+ const feedback=form?.querySelector('[role=alert]')
+ if(form){feedback.textContent='';submit.textContent='保存中…'}
+ else adminMessage('正在更新…')
+ setWriting(true)
+ menuVersion++
+ const ctrl=new AbortController()
+ const timeout=setTimeout(()=>ctrl.abort(),6000)
+ try{
+  const r=await fetch('/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal})
+  const data=await r.json()
+  if(!r.ok){
+   const msg=data.error||'保存失败，请检查填写内容'
+   if(form)feedback.textContent=msg
+   else adminMessage(msg,true)
+   return
+  }
+  menu=data
+  previous=JSON.stringify(data)
+  if(form)dlg.close()
+  admin()
+  adminMessage(success)
+  toast(success)
+ }catch{
+  const msg='未收到保存确认，请检查连接并核对菜单后重试'
+  if(form)feedback.textContent=msg
+  else adminMessage(msg,true)
+ }finally{
+  clearTimeout(timeout)
+  if(submit)submit.textContent='保存修改'
+  setWriting(false)
+ }
+}
+dlg.addEventListener('cancel',e=>{if(writing)e.preventDefault()})
+function toggle(id){
+ const m=find(id)
+ return writeMenu({...m,sold:!m.sold},m.name+(m.sold?' 已恢复供应':' 已售罄'))
+}
+function picture(m){
+ return m.photo?'<img class="food" src="/photos/'+m.photo+'" alt="'+esc(m.name)+'">':art(m.pic??-1)
+}
+function setupPhoto(form,m){
+ form.insertAdjacentHTML('afterbegin',`<div class="row"><div id="preview">${picture(m)}</div><div class="grow">
+ <input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+ <div class="row picker"><button id="choose" type="button" class="green">${m.photo?'更换图片':'上传图片'}</button>
+ <button type="button" id="remove" class="light" ${m.photo?'':'hidden'}>移除</button></div>
+ <small>JPG、PNG、WebP，限 10 MB</small></div></div>
+ <div id="photoError" style="color:#a63720" aria-live="polite"></div>`)
+ const file=$('#file'),preview=$('#preview'),choose=$('#choose'),remove=$('#remove'),error=$('#photoError')
+ choose.onclick=()=>file.click()
+ remove.onclick=()=>{
+  form.upload=null
+  preview.innerHTML=art(m.pic??-1)
+  choose.textContent='上传图片'
+  remove.hidden=true
+  error.textContent=''
+ }
+ file.onchange=async()=>{
+  const image=file.files[0]
+  file.value=''
+  if(!image)return
+  if(!['image/jpeg','image/png','image/webp'].includes(image.type)||image.size>10485760){
+   error.textContent='请选择 10 MB 以内的 JPG、PNG 或 WebP 图片'
+   return
+  }
+  choose.disabled=remove.disabled=form.querySelector('.wide').disabled=true
+  error.textContent='正在处理图片…'
+  try{
+   const bitmap=await createImageBitmap(image)
+   const canvas=document.createElement('canvas')
+   const scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height))
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+   canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)
+   ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
+   bitmap.close()
+   form.upload=canvas.toDataURL('image/jpeg',0.88)
+   const img=new Image()
+   img.src=form.upload
+   preview.replaceChildren(img)
+   choose.textContent='更换图片'
+   remove.hidden=false
+   error.textContent=''
+  }catch{error.textContent='图片无法读取，请重新选择'}
+  finally{choose.disabled=remove.disabled=form.querySelector('.wide').disabled=false}
+ }
+}
+function edit(id){
+ const m=find(id)||{name:'',desc:'',sold:false}
+ const options=(list,v)=>list.map(s=>'<option '+(s===v?'selected':'')+'>'+s+'</option>').join('')
+ modal(id?'编辑菜品':'新增菜品',`<form id="edit" novalidate>
+ <label>菜名<input name="dish" required maxlength="20" value="${esc(m.name)}"></label>
+ <label>价格（元）<input name="price" type="number" min="0.01" max="999.99" step="0.01" required placeholder="例如 18.50" value="${id?m.price/100:''}"></label>
+ <label>食材描述<input name="desc" maxlength="40" value="${esc(m.desc)}"></label>
+ <label>分类<select name="cat">${options(categories,m.cat)}</select></label>
+ <label>辣度<select name="taste">${options(tastes,m.taste)}</select></label>
+ <div role="alert" style="color:#a63720"></div>
+ <button class="wide">保存修改</button></form>`)
+ const form=$('#edit')
+ setupPhoto(form,m);form.onsubmit=e=>{
+  e.preventDefault()
+  if(writing)return
+  const f=Object.fromEntries(new FormData(form))
+  const fail=(msg,key)=>{
+   const alert=form.querySelector('[role=alert]')
+   alert.textContent=msg
+   if(key)form.elements[key].focus({preventScroll:true})
+   alert.scrollIntoView({block:'nearest'})
+  }
+  const name=f.dish.trim()
+  if(!name)return fail('请填写菜名','dish')
+  if(!/^\d+(\.\d{1,2})?$/.test(f.price)||!form.elements.price.validity.valid)return fail('价格请填 0.01 至 999.99 元，最多两位小数','price')
+  if(menu.some(v=>v.name===name&&v.id!==id))return fail('菜名已存在，请换个名称','dish')
+  if(id&&JSON.stringify(find(id))!==JSON.stringify(m))return fail('该菜品已在其他窗口更新，请关闭后重新编辑')
+  writeMenu({...f,id,upload:form.upload,name,price:Math.round(Number(f.price)*100),sold:m.sold},name+' 已保存',form)
+ }
+}
+let sound
+function beep(){if(!sound)return;let o=sound.createOscillator(),g=sound.createGain();o.connect(g);g.connect(sound.destination);g.gain.value=.12;o.frequency.value=740;o.start();o.stop(sound.currentTime+.35)}
+async function advance(id,status){await api('status',{id,status});await refresh()}
+function kitchen(){
+ main.className='board'
+ const cards=list=>list.map(o=>`<div class="box ticket ${o.status?'done':''}"><div class="row between"><h2>${num(o.id)} · ${o.mode}</h2><span class="pill">${['新订单','制作中','已出餐'][o.status]}</span></div><div class="row between"><small>${new Date(o.time).toLocaleString('zh-CN',{hour12:false})}</small>${o.status<2?`<small data-start="${o.time}"></small>`:""}</div>${detail(o)}${o.status===2?'':btn(o.status?'完成出餐':'接单制作','advance('+o.id+','+(o.status+1)+')','wide '+(o.status?'green':''))}</div>`).join('')
+ const pending=orders.filter(o=>o.status<2).reverse(),done=orders.filter(o=>o.status===2)
+ const open=$('details')?.open
+ main.innerHTML='<header><h2>后厨 · 待出餐 '+pending.length+'</h2>'+btn(sound?'提示音已开':'开启提示音','sound=sound?null:new AudioContext();beep();kitchen();updateWait()','light')+'</header><div class="grid">'+(cards(pending)||'<center class="box"><h3>等待新订单</h3><p class="muted">顾客下单后会自动显示</p></center>')+'</div><details '+(open?'open':'')+'><summary>近期已出餐 · '+done.length+'</summary><div class="grid">'+cards(done)+'</div></details>'
+}
+let refreshing=false,previous=''
+async function refresh(){
+ if(refreshing||writing)return
+ const version=menuVersion;refreshing=true
+ try{
+ const k=page==='/kitchen',data=await api(k?'orders':'menu'),s=JSON.stringify(data)
+ if(version!==menuVersion)return
+ if(k){
+ if(previous!==s){if(previous&&data.some(o=>!orders.some(p=>p.id===o.id)))beep();orders=data;kitchen();updateWait()}
+ }else if(s!==previous){
+ let warning=[]
+ for(const m of data)if(cart[m.id]&&JSON.stringify(find(m.id))!==JSON.stringify(m)){
+ if(m.sold)delete cart[m.id]
+ warning.push(m.name+(m.sold?' 已售罄，已移出':' 已更新为 '+money(m.price)))
+ }
+ menu=data
+ if(page==='/admin')admin()
+ else{render();if($('#results'))recommend();if(warning.length){if($('#lines'))dlg.close();toast(warning.join('，')+'，请重新核对')}}
+ }
+ previous=s
+ if(dlg.open&&$('#state')){let o=await api('receipt?t='+receipt);if(o&&$('#state'))$('#state').textContent=statuses[o.status]}
+ $('#warning')?.remove()
+ }catch(e){if(!$('#warning'))document.body.insertAdjacentHTML('afterbegin','<div id="warning">连接中断，正在重试…</div>')}
+ finally{refreshing=false}
+}
+function scanBoard(){
+ document.title='陶仙居 · 微信扫码点单'
+ main.style.cssText='text-align:center;padding:4vh 12px'
+ main.innerHTML='<div class="box"><div class="row" style="justify-content:center">'+logo+'</div><h2 style="margin-top:20px;color:#244d40">微信扫一扫，选菜下单</h2><div id="code"></div><p>请将手机和点单电脑连接到同一 Wi-Fi</p><p class="muted" id="link"></p></div>'
+ let last=''
+ async function updateCode(){
+  try{
+   const url=await api('address')
+   if(last===url)return
+   last=url
+   $('#code').innerHTML='<img style="width:min(100%,52vh);display:block;margin:auto" alt="顾客点单二维码" src="/qr?v='+Date.now()+'">'
+   $('#link').textContent=url
+  }catch{last='';$('#code').textContent='连接中断，正在重试';$('#link').textContent=''}
+ }
+ updateCode()
+ setInterval(updateCode,4000)
+}
+if(page==='/scan'||(page==='/demo'&&location.hash==='#scan'))scanBoard()
+else if(page==='/demo')demo();else{refresh();setInterval(refresh,700)}
+</script></html>
+
+
+
+
+
+
+
+
+
